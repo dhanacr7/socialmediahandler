@@ -1,14 +1,55 @@
 // server.js — Insta Fake ID Detector with Hugging Face Integration (by Arkvortex)
 const express = require("express");
 const cors = require("cors");
+const csrf = require("csurf");
+const cookieParser = require("cookie-parser");
 const { Pool } = require("pg");
 require("dotenv").config();
 
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(cors());
+// Security middleware
+app.use(cookieParser());
 app.use(express.json());
+
+// CSRF protection middleware - configured to exclude GET, HEAD, OPTIONS, TRACE methods
+const csrfProtection = csrf({ 
+  cookie: {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production', // Set to true in production
+    sameSite: 'strict' // Strongest setting for CSRF protection
+  }
+});
+
+// Apply CSRF protection to all routes except safe methods
+app.use((req, res, next) => {
+  // Skip CSRF for safe HTTP methods (GET, HEAD, OPTIONS, TRACE)
+  if (['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(req.method)) {
+    return next();
+  }
+  // Apply CSRF protection to unsafe methods (POST, PUT, DELETE, PATCH)
+  csrfProtection(req, res, next);
+});
+
+// Security Headers
+app.use((req, res, next) => {
+  // Prevent cross-site scripting (XSS) attacks
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  // Prevent MIME-type sniffing
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  // Prevent clickjacking
+  res.setHeader('X-Frame-Options', 'DENY');
+  // Strict transport security
+  res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+  next();
+});
+
+// CORS configuration
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "http://localhost:5173", // Specify your frontend origin
+  credentials: true // Allow credentials to be sent with requests
+}));
 
 // 🧠 PostgreSQL Connection
 const pool = new Pool({
@@ -40,7 +81,7 @@ const createTable = async () => {
 };
 createTable();
 
-// ⚙️ Mock AI (fallback)
+
 const analyzeWithMockLLM = async (username, platform) => {
   await new Promise((r) => setTimeout(r, 800));
 
@@ -175,6 +216,12 @@ app.get("/api/history", async (req, res) => {
     console.error("❌ /api/history error:", error);
     res.status(500).json({ error: "Internal server error" });
   }
+});
+
+// 🔐 CSRF Token Endpoint - GET requests are excluded from CSRF protection
+app.get("/api/csrf-token", (req, res) => {
+  // This route is safe because GET requests are excluded from CSRF protection
+  res.json({ csrfToken: req.csrfToken() });
 });
 
 // ❤️ Health Endpoint

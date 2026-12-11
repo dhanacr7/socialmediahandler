@@ -1,0 +1,731 @@
+{
+  "project": "Insta Fake ID Detector",
+  "phase": "Phase 1 - Dataset Research, Discovery, Inspection and Standardization",
+  "generated_at_utc": "2026-12-11T05:50:00Z",
+  "target_schema": [
+    "username",
+    "platform",
+    "bio",
+    "followers_count",
+    "following_count",
+    "posts_count",
+    "account_age_days",
+    "has_profile_picture",
+    "is_verified",
+    "username_length",
+    "digit_count",
+    "special_character_count",
+    "label",
+    "original_label",
+    "source_dataset"
+  ],
+  "label_taxonomy": {
+    "0": "Genuine",
+    "1": "Suspicious (automated / bot behavior without confirmed fraud or scam)",
+    "2": "Fraudulent (confirmed fake, spammer, or purchased fake-follower accounts)"
+  },
+  "unified_summary": {
+    "total_records": 95484,
+    "label_distribution": {
+      "0": 33023,
+      "1": 54834,
+      "2": 7627
+    },
+    "platform_distribution": {
+      "twitter": 92238,
+      "instagram": 3246
+    },
+    "source_breakdown": {
+      "osome_midterm_2018": {
+        "rows": 50492,
+        "label_counts": {
+          "0": 8055,
+          "1": 42437
+        }
+      },
+      "hf_twitter_human_bots": {
+        "rows": 20878,
+        "label_counts": {
+          "0": 9317,
+          "1": 11561
+        }
+      },
+      "leadingindiaai_cresci_twitter": {
+        "rows": 6825,
+        "label_counts": {
+          "0": 3474,
+          "2": 3351
+        }
+      },
+      "osome_celebrity_2019": {
+        "rows": 5876,
+        "label_counts": {
+          "0": 5876
+        }
+      },
+      "bharti_twitter_fake": {
+        "rows": 3098,
+        "label_counts": {
+          "0": 449,
+          "2": 2649
+        }
+      },
+      "osome_verified_2019": {
+        "rows": 1984,
+        "label_counts": {
+          "0": 1984
+        }
+      },
+      "adityasharma_cresci_e13_int": {
+        "rows": 1481,
+        "label_counts": {
+          "0": 1481
+        }
+      },
+      "fcakyon_instafake_automated_v1": {
+        "rows": 1394,
+        "label_counts": {
+          "0": 695,
+          "1": 699
+        }
+      },
+      "fcakyon_instafake_fake_v1": {
+        "rows": 1165,
+        "label_counts": {
+          "0": 965,
+          "2": 200
+        }
+      },
+      "osome_vendor_purchased_2019": {
+        "rows": 1087,
+        "label_counts": {
+          "2": 1087
+        }
+      },
+      "durgesh_insta_fake": {
+        "rows": 687,
+        "label_counts": {
+          "0": 347,
+          "2": 340
+        }
+      },
+      "osome_botometer_feedback_2019": {
+        "rows": 517,
+        "label_counts": {
+          "0": 380,
+          "1": 137
+        }
+      }
+    },
+    "missing_values": {
+      "username": {
+        "count": 3246,
+        "pct": 3.4
+      },
+      "platform": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "bio": {
+        "count": 39817,
+        "pct": 41.7
+      },
+      "followers_count": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "following_count": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "posts_count": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "account_age_days": {
+        "count": 6344,
+        "pct": 6.64
+      },
+      "has_profile_picture": {
+        "count": 51886,
+        "pct": 54.34
+      },
+      "is_verified": {
+        "count": 11541,
+        "pct": 12.09
+      },
+      "username_length": {
+        "count": 687,
+        "pct": 0.72
+      },
+      "digit_count": {
+        "count": 687,
+        "pct": 0.72
+      },
+      "special_character_count": {
+        "count": 3246,
+        "pct": 3.4
+      },
+      "label": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "original_label": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "source_dataset": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset_id": "osome_midterm_2018",
+      "name": "OSoMe Midterm-2018 Twitter Bots",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/midterm-2018/midterm-2018.tar.gz",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 50538,
+      "unified_records_kept": 50492,
+      "num_raw_features": 19,
+      "label_categories": "human (8,092), bot (42,446)",
+      "mapped_classes": "0=Genuine, 1=Suspicious (bot)",
+      "annotation_method": "Manual human annotation (Yang et al., AAAI 2020)",
+      "collection_methodology": "2018 US midterm elections Twitter stream + processed user objects",
+      "last_updated": "2020-01 (AAAI 2020 release)",
+      "license": "CC BY-NC-ND 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_midterm_2018/midterm-2018.tar.gz",
+      "notes": "Missing default_profile_image/profile_image_url; 7,719 IDs overlap airt-ml/twitter-human-bots (deduplicated)."
+    },
+    {
+      "dataset_id": "hf_twitter_human_bots",
+      "name": "airt-ml/twitter-human-bots",
+      "source_url": "https://huggingface.co/datasets/airt-ml/twitter-human-bots",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 37438,
+      "unified_records_kept": 20878,
+      "num_raw_features": 20,
+      "label_categories": "human (25,013), bot (12,425)",
+      "mapped_classes": "0=Genuine, 1=Suspicious (bot)",
+      "annotation_method": "Aggregated from OSoMe/Botometer benchmark datasets",
+      "collection_methodology": "Compiled Twitter user metadata + account_age_days + average_tweets_per_day",
+      "last_updated": "2023-03-28",
+      "license": "CC BY-SA 3.0",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/hf_twitter_human_bots/twitter_human_bots_dataset.csv",
+      "notes": "16,560 records overlapped OSoMe sources (verified/celebrity/vendor/feedback/midterm) and were deduplicated."
+    },
+    {
+      "dataset_id": "leadingindiaai_cresci_twitter",
+      "name": "MIB / Cresci Twitter Users & Fake Accounts (LeadingIndiaAI mirror)",
+      "source_url": "https://github.com/LeadingIndiaAI/Detecting-Fake-Profiles-On-Social-Media",
+      "platform": "Twitter / X (misattributed by some forks as generic/FB)",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 6825,
+      "unified_records_kept": 6825,
+      "num_raw_features": 42,
+      "label_categories": "users.csv genuine (3,474), fusers.csv fake/spambot (3,351)",
+      "mapped_classes": "0=Genuine, 2=Fraudulent",
+      "annotation_method": "Human-verified / CrowdFlower & honeypot (Cresci et al., 2015/2017)",
+      "collection_methodology": "MIB/IIT-CNR Twitter crawl (E13, TFP, INT, FSF, TWT)",
+      "last_updated": "2019 (repo commit)",
+      "license": "Academic / Unspecified in repo (MIB origin)",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/leadingindiaai_fake_profiles/dataset/",
+      "notes": "Confirmed Twitter data (100% twimg.com URLs). verified/default_profile_image mostly NULL in CSV export."
+    },
+    {
+      "dataset_id": "osome_celebrity_2019",
+      "name": "OSoMe Celebrity-2019 Authentic Accounts",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/celebrity-2019/celebrity-2019.tar.gz",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 5918,
+      "unified_records_kept": 5876,
+      "num_raw_features": 38,
+      "label_categories": "human (5,970 TSV; 5,918 matched user objects)",
+      "mapped_classes": "0=Genuine",
+      "annotation_method": "Curated celebrity accounts (Yang et al., 2019)",
+      "collection_methodology": "Celebrity Twitter accounts + tweet-embedded user objects",
+      "last_updated": "2019",
+      "license": "CC BY-NC-ND 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_celebrity_2019/celebrity-2019.tar.gz",
+      "notes": "Single-class genuine; 5,766 overlapped hf_twitter_human_bots (deduplicated)."
+    },
+    {
+      "dataset_id": "bharti_twitter_fake",
+      "name": "Twitter Fake Account Dataset (Bharti-Goyal / tongkewu)",
+      "source_url": "https://github.com/Bharti-Goyal/Twitter-Fake-account-dataset",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 7689,
+      "unified_records_kept": 3098,
+      "num_raw_features": 37,
+      "label_categories": "genuine account.csv (5,040 valid / 5,051 parsed), fake_users.csv (2,649 valid / 2,651 parsed)",
+      "mapped_classes": "0=Genuine, 2=Fraudulent",
+      "annotation_method": "Derived from tongkewu / MIB Twitter collections",
+      "collection_methodology": "Twitter user metadata CSVs",
+      "last_updated": "2024 (repo)",
+      "license": "CC0 1.0",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/bharti_twitter_fake/",
+      "notes": "Contains 17 malformed CSV rows skipped cleanly; 4,591 records overlapped leadingindiaai/adityasharma."
+    },
+    {
+      "dataset_id": "osome_verified_2019",
+      "name": "OSoMe Verified-2019 Human Accounts",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/verified-2019/verified-2019.tar.gz",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 1987,
+      "unified_records_kept": 1984,
+      "num_raw_features": 38,
+      "label_categories": "human (2,000 TSV; 1,987 matched user objects)",
+      "mapped_classes": "0=Genuine",
+      "annotation_method": "Twitter verified accounts (Yang et al., AAAI 2020)",
+      "collection_methodology": "Verified Twitter accounts + tweet-embedded user objects",
+      "last_updated": "2020",
+      "license": "CC BY-NC-ND 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_verified_2019/verified-2019.tar.gz",
+      "notes": "Single-class genuine; 1,974 overlapped hf_twitter_human_bots (deduplicated)."
+    },
+    {
+      "dataset_id": "adityasharma_cresci_e13_int",
+      "name": "Cresci-2015 E13 & INT Subset (adityasharmact)",
+      "source_url": "https://github.com/adityasharmact/fake-profile-detection",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 2818,
+      "unified_records_kept": 1481,
+      "num_raw_features": 34,
+      "label_categories": "E13 genuine (1,481), INT fake (1,337)",
+      "mapped_classes": "0=Genuine, 2=Fraudulent",
+      "annotation_method": "Human-verified MIB Cresci-2015 (E13 & INT)",
+      "collection_methodology": "Twitter user metadata CSVs",
+      "last_updated": "2020 (repo)",
+      "license": "Unspecified in repo (MIB origin)",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/adityasharma_fake_profile/data/",
+      "notes": "All 1,337 INT rows overlapped leadingindiaai; 1,481 E13 genuine rows were unique vs leadingindiaai."
+    },
+    {
+      "dataset_id": "fcakyon_instafake_automated_v1",
+      "name": "InstaFake Automated-v1.0",
+      "source_url": "https://github.com/fcakyon/instafake-dataset",
+      "platform": "Instagram",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 1400,
+      "unified_records_kept": 1394,
+      "num_raw_features": 16,
+      "label_categories": "nonautomated (700), automated (700)",
+      "mapped_classes": "0=Genuine, 1=Suspicious (automatedBehaviour=1)",
+      "annotation_method": "Human/researcher curated (Akyon & Kalfaoglu, 2019, arXiv:1910.03090)",
+      "collection_methodology": "Anonymized Instagram account & media engagement statistics (2018)",
+      "last_updated": "2019",
+      "license": "CC BY-NC 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/fcakyon_instafake/data/automated-v1.0/",
+      "notes": "No raw username, bio text, or profile_pic boolean; 6 duplicate feature tuples removed."
+    },
+    {
+      "dataset_id": "fcakyon_instafake_fake_v1",
+      "name": "InstaFake Fake-v1.0",
+      "source_url": "https://github.com/fcakyon/instafake-dataset",
+      "platform": "Instagram",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 1194,
+      "unified_records_kept": 1165,
+      "num_raw_features": 9,
+      "label_categories": "real (994), fake (200)",
+      "mapped_classes": "0=Genuine, 2=Fraudulent",
+      "annotation_method": "Human/researcher curated (Akyon & Kalfaoglu, 2019, arXiv:1910.03090)",
+      "collection_methodology": "Anonymized Instagram account statistics (2018)",
+      "last_updated": "2019",
+      "license": "CC BY-NC 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/fcakyon_instafake/data/fake-v1.0/",
+      "notes": "No raw username or bio text; 29 exact duplicates removed in realAccountData.json."
+    },
+    {
+      "dataset_id": "osome_vendor_purchased_2019",
+      "name": "OSoMe Vendor-Purchased-2019 Fake Followers",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/vendor-purchased-2019/vendor-purchased-2019.tar.gz",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 1087,
+      "unified_records_kept": 1087,
+      "num_raw_features": 38,
+      "label_categories": "bot / purchased fake followers (1,088 TSV; 1,087 matched user objects)",
+      "mapped_classes": "2=Fraudulent",
+      "annotation_method": "Ground-truth purchased from fake-follower vendors (Yang et al., 2019)",
+      "collection_methodology": "Purchased accounts + tweet-embedded user objects",
+      "last_updated": "2019",
+      "license": "CC BY-NC-ND 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_vendor_purchased_2019/vendor-purchased-2019.tar.gz",
+      "notes": "High-confidence Fraudulent ground truth; prioritized above hf_twitter_human_bots."
+    },
+    {
+      "dataset_id": "durgesh_insta_fake",
+      "name": "Instagram Fake Spammer Genuine Accounts (DURGESH716 GitHub)",
+      "source_url": "https://github.com/DURGESH716/Fake-Instagram-Profile-Detection",
+      "platform": "Instagram",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 696,
+      "unified_records_kept": 687,
+      "num_raw_features": 12,
+      "label_categories": "genuine (348), fake (348)",
+      "mapped_classes": "0=Genuine, 2=Fraudulent",
+      "annotation_method": "Curated Kaggle benchmark (insta_train.csv + insta_test.csv)",
+      "collection_methodology": "Profile ratios & counts (anonymized)",
+      "last_updated": "2024",
+      "license": "MIT",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/durgesh_insta_fake/",
+      "notes": "4 exact duplicate rows + 5 cross-source feature-signature overlaps removed; lacks raw username/length."
+    },
+    {
+      "dataset_id": "osome_botometer_feedback_2019",
+      "name": "OSoMe Botometer-Feedback-2019",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/botometer-feedback-2019/botometer-feedback-2019.tar.gz",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": true,
+      "raw_records": 519,
+      "unified_records_kept": 517,
+      "num_raw_features": 38,
+      "label_categories": "human (380), bot (139) matched out of 529 TSV",
+      "mapped_classes": "0=Genuine, 1=Suspicious (bot)",
+      "annotation_method": "Manually annotated by K.C. Yang (Yang et al., 2019)",
+      "collection_methodology": "Botometer feedback accounts + tweet-embedded user objects",
+      "last_updated": "2019",
+      "license": "CC BY-NC-ND 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_botometer_feedback_2019/botometer-feedback-2019.tar.gz",
+      "notes": "2 accounts overlapped higher-priority sources."
+    },
+    {
+      "dataset_id": "soham_twitter_bot",
+      "name": "Soham-Niungare Twitter-Bot-Predictor (bot_detection_data.csv)",
+      "source_url": "https://github.com/Soham-Niungare/Twitter-Bot-Predictor",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 50000,
+      "unified_records_kept": 0,
+      "num_raw_features": 11,
+      "label_categories": "0 (24,982), 1 (25,018)",
+      "mapped_classes": "Excluded (synthetic)",
+      "annotation_method": "Synthetically generated (Faker text/locations, random labels)",
+      "collection_methodology": "Synthetic generator",
+      "last_updated": "2024",
+      "license": "Unspecified",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/soham_twitter_bot/bot_detection_data.csv",
+      "notes": "EXCLUDED: Synthetic Faker tweets/cities and random balanced labels."
+    },
+    {
+      "dataset_id": "hf_instagram_bot_detection",
+      "name": "nahiar/instagram_bot_detection",
+      "source_url": "https://huggingface.co/datasets/nahiar/instagram_bot_detection",
+      "platform": "Instagram",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 5000,
+      "unified_records_kept": 0,
+      "num_raw_features": 12,
+      "label_categories": "0 (2,500), 1 (2,500)",
+      "mapped_classes": "Excluded (SMOTE-expanded)",
+      "annotation_method": "Synthetic oversampling of 696-row Kaggle Instagram dataset",
+      "collection_methodology": "574 original rows + ~4,304 synthetic interpolated rows (16-decimal floats)",
+      "last_updated": "2025-07-29",
+      "license": "MIT",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/hf_instagram_bot_detection/Instagram_fake_profile_dataset.csv",
+      "notes": "EXCLUDED: Contains 66 exact duplicates and ~4,304 synthetically interpolated rows; real 692 unique rows retained via durgesh_insta_fake."
+    },
+    {
+      "dataset_id": "hf_psk_fake_social_account",
+      "name": "PSK07/fake_social_account",
+      "source_url": "https://huggingface.co/datasets/PSK07/fake_social_account",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 5000,
+      "unified_records_kept": 0,
+      "num_raw_features": 34,
+      "label_categories": "fake_users.csv (2,500), real_users.csv (2,500)",
+      "mapped_classes": "Excluded (SMOTE-perturbed)",
+      "annotation_method": "Synthetically perturbed Cresci Twitter schema",
+      "collection_methodology": "Continuous floats for integer IDs, counts, and booleans; -0.0 values",
+      "last_updated": "2025-12-06",
+      "license": "MIT",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/hf_psk_fake_social_account/",
+      "notes": "EXCLUDED: Synthetic floating-point perturbations of integer/boolean fields."
+    },
+    {
+      "dataset_id": "hf_psk_fake_sm_detection",
+      "name": "PSK07/fake_social_media_account_detection",
+      "source_url": "https://huggingface.co/datasets/PSK07/fake_social_media_account_detection",
+      "platform": "Instagram, Facebook, Twitter",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 3000,
+      "unified_records_kept": 0,
+      "num_raw_features": 18,
+      "label_categories": "is_fake=1 (2,993), is_fake=0 (7)",
+      "mapped_classes": "Excluded (synthetic & 99.77% imbalanced)",
+      "annotation_method": "Synthetic tabular generator",
+      "collection_methodology": "Artificial distributions (followers ~385-431, verified=1 on fake accounts)",
+      "last_updated": "2025-11-18",
+      "license": "MIT",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/hf_psk_fake_sm_detection/fake_social_media.csv",
+      "notes": "EXCLUDED: Synthetic artifacts and extreme 2,993:7 imbalance."
+    },
+    {
+      "dataset_id": "zenodo_twittergan",
+      "name": "TwitterGAN Dataset (Zenodo 12639645)",
+      "source_url": "https://zenodo.org/records/12639645",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 255695,
+      "unified_records_kept": 0,
+      "num_raw_features": 3,
+      "label_categories": "1,420 labeled GAN-face IDs + 254,275 scored random IDs",
+      "mapped_classes": "Excluded (IDs + images only; no profile metadata)",
+      "annotation_method": "GAN face detector + manual/curated subsets",
+      "collection_methodology": "user_id + profile image URL/tar + GAN score",
+      "last_updated": "2024-07-03",
+      "license": "CC BY 4.0",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/zenodo_twittergan/",
+      "notes": "Useful for future profile-image GAN detection; lacks tabular account metadata."
+    },
+    {
+      "dataset_id": "zenodo_scibots_14370898",
+      "name": "Twitter Bots Mentioning Scientific Publications (Zenodo 14370898)",
+      "source_url": "https://zenodo.org/records/14370898",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 4900000,
+      "unified_records_kept": 0,
+      "num_raw_features": 2,
+      "label_categories": "Botometer scores (continuous) + bot ID list",
+      "mapped_classes": "Excluded (IDs + Botometer scores only)",
+      "annotation_method": "Automated Botometer scoring",
+      "collection_methodology": "Altmetric/Twitter scientific publication mentions",
+      "last_updated": "2024-12-10",
+      "license": "CC BY 4.0",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/zenodo_scibots_14370898/",
+      "notes": "No username/bio/follower metadata without Twitter API hydration."
+    },
+    {
+      "dataset_id": "fakeprofiledetection_sn",
+      "name": "Social Network Fake Profile Detection (Keystroke Dynamics)",
+      "source_url": "https://github.com/FakeProfileDetection/social-network-fake-profile-detection",
+      "platform": "Cross-platform keystroke telemetry",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 321163,
+      "unified_records_kept": 0,
+      "num_raw_features": 6,
+      "label_categories": "User identity keystroke sessions (no genuine/fake account labels)",
+      "mapped_classes": "Excluded (keystroke biometric data)",
+      "annotation_method": "Keystroke timing logs",
+      "collection_methodology": "press_time / release_time behavioral biometrics",
+      "last_updated": "2023",
+      "license": "MIT",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/fakeprofiledetection_sn/dataset/",
+      "notes": "Excluded: Keystroke timing telemetry, incompatible with public profile metadata inference."
+    },
+    {
+      "dataset_id": "osome_varol_2017",
+      "name": "OSoMe Varol-2017",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/varol-2017/varol-2017.dat.gz",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 2573,
+      "unified_records_kept": 0,
+      "num_raw_features": 2,
+      "label_categories": "0/1 binary bot labels with user_id only",
+      "mapped_classes": "Excluded (IDs only; requires API hydration)",
+      "annotation_method": "Manual annotation (Varol et al., ICWSM 2017)",
+      "collection_methodology": "User IDs + labels only",
+      "last_updated": "2017",
+      "license": "CC BY-NC-ND 4.0",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_varol_2017/varol-2017.dat.gz",
+      "notes": "Requires Twitter API hydration for profile features."
+    },
+    {
+      "dataset_id": "osome_twibot_20_sample",
+      "name": "OSoMe TwiBot-20 Sample",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/twibot-20/twibot20.json",
+      "platform": "Twitter / X",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 100,
+      "unified_records_kept": 0,
+      "num_raw_features": 5,
+      "label_categories": "All 100 labels are null in sample",
+      "mapped_classes": "Excluded (unlabeled sample; full dataset gated)",
+      "annotation_method": "Crowdsourced + expert (Feng et al., CIKM 2021)",
+      "collection_methodology": "100-user sample JSON; full dataset requires creator request",
+      "last_updated": "2021",
+      "license": "Creator permission required",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_twibot_20/twibot20.json",
+      "notes": "Sample has null labels; full TwiBot-20 requires contacting shangbin@cs.washington.edu."
+    },
+    {
+      "dataset_id": "osome_twibot_22_sample",
+      "name": "OSoMe TwiBot-22 Sample",
+      "source_url": "https://botometer.osome.iu.edu/bot-repository/datasets/twibot-22/twibot-22.csv.gz",
+      "platform": "Twitter / X",
+      "download_status": "Failed (Truncated archive)",
+      "included_in_unified": false,
+      "raw_records": 0,
+      "unified_records_kept": 0,
+      "num_raw_features": 0,
+      "label_categories": "N/A",
+      "mapped_classes": "Excluded (corrupted remote gzip; full dataset gated)",
+      "annotation_method": "Expert/benchmark (Feng et al., 2022)",
+      "collection_methodology": "Full dataset requires creator request",
+      "last_updated": "2022",
+      "license": "Creator permission required",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/osome_twibot_22/twibot-22.csv.gz",
+      "notes": "Download truncated at 196 KB (EOFError); full dataset requires contacting shangbin@cs.washington.edu."
+    },
+    {
+      "dataset_id": "hf_x_fake_profile_detection",
+      "name": "drveronika/x_fake_profile_detection",
+      "source_url": "https://huggingface.co/datasets/drveronika/x_fake_profile_detection",
+      "platform": "Twitter / X",
+      "download_status": "Metadata only (README.md)",
+      "included_in_unified": false,
+      "raw_records": 15000,
+      "unified_records_kept": 0,
+      "num_raw_features": 1,
+      "label_categories": "BOT, CYBORG, REAL, VERIFIED (profile picture images)",
+      "mapped_classes": "Excluded (image-only, 2.35 GB)",
+      "annotation_method": "Multi-class image dataset",
+      "collection_methodology": "Profile picture images only",
+      "last_updated": "2024-10-08",
+      "license": "MIT",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/hf_x_fake_profile_detection/README.md",
+      "notes": "Skipped 2.35 GB image zips; no tabular profile metadata."
+    },
+    {
+      "dataset_id": "exact_mirrors_bundle",
+      "name": "Exact Repo Mirrors (purnima, hf_nahiar_sm, bharti_insta, deepd, vimal, gmsandhya, hf_nahiar_tw)",
+      "source_url": "Multiple GitHub & HF mirrors",
+      "platform": "Twitter / X & Instagram",
+      "download_status": "Downloaded",
+      "included_in_unified": false,
+      "raw_records": 14660,
+      "unified_records_kept": 0,
+      "num_raw_features": 0,
+      "label_categories": "Identical SHA-256 or identical rows to primary sources",
+      "mapped_classes": "Deduplicated via SHA-256 provenance",
+      "annotation_method": "Same as upstream primary sources",
+      "collection_methodology": "Verified exact SHA-256 duplicates",
+      "last_updated": "2024-2025",
+      "license": "Various (MIT / CC0 / CC BY-SA 3.0)",
+      "commercial_use_allowed": true,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/",
+      "notes": "Excluded to avoid duplicate records; raw files preserved for audit."
+    },
+    {
+      "dataset_id": "kaggle_auth_gated",
+      "name": "Kaggle Datasets (LIMFADD IMFAD, Instagram Fake Spammer, Twitter Human-Bots, Twitter Fake Profile)",
+      "source_url": "https://www.kaggle.com/datasets/manumathewjiss/instagram-multi-class-fake-account-dataset-imfad",
+      "platform": "Instagram, Twitter / X",
+      "download_status": "Not Downloaded (HTTP 403 Auth Required)",
+      "included_in_unified": false,
+      "raw_records": 0,
+      "unified_records_kept": 0,
+      "num_raw_features": 0,
+      "label_categories": "Multi-class (LIMFADD: Real, Spam bots, Scam, Bot) / Binary",
+      "mapped_classes": "Not accessible without Kaggle API credentials",
+      "annotation_method": "LLM-augmented (LIMFADD) / Curated",
+      "collection_methodology": "Kaggle API gated behind authentication",
+      "last_updated": "2025",
+      "license": "CC BY-ND 4.0 (LIMFADD) / Various",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "N/A",
+      "notes": "Authentication required (HTTP 403). Not bypassed per policy."
+    },
+    {
+      "dataset_id": "facebook_dead_or_code_only",
+      "name": "Facebook Fake Profile GitHub Repos (MudasirAhmadWani 404; thegeeklife code-only)",
+      "source_url": "https://github.com/thegeeklife/Detection-of-Fake-Profiles-Using-Facebook-Dataset",
+      "platform": "Facebook",
+      "download_status": "Failed / No data files",
+      "included_in_unified": false,
+      "raw_records": 0,
+      "unified_records_kept": 0,
+      "num_raw_features": 0,
+      "label_categories": "N/A",
+      "mapped_classes": "Unavailable",
+      "annotation_method": "N/A",
+      "collection_methodology": "MudasirAhmadWani returned 404; thegeeklife repo has notebooks only without CSVs.",
+      "last_updated": "N/A",
+      "license": "N/A",
+      "commercial_use_allowed": false,
+      "download_date_utc": "2026-12-11",
+      "local_path": "ml/datasets/raw/thegeeklife_facebook_v2/",
+      "notes": "Key platform gap: no genuine open Facebook profile-metadata dataset found."
+    }
+  ]
+}

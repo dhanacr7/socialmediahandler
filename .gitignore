@@ -7,9 +7,25 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+
+# Build output
 dist
 dist-ssr
+
+# Environment variables
+.env
+.env.*
+backend/.env
+
+# Large raw ML datasets (downloaded locally via Phase 1)
+ml/datasets/raw/
+
+# Docker / archive exports
+*.tar
+
+# Local config
 *.local
 
 # Editor directories and files

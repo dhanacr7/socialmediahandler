@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getHeadersWithCsrf } from "../utils/csrfUtils";
 
 export default function InputForm({ setResult }) {
   const [username, setUsername] = useState("");
@@ -18,10 +19,11 @@ export default function InputForm({ setResult }) {
     setLoading(true);
 
     try {
-      // ✅ Send username + platform to backend API
-      const res = await fetch("http://localhost:5000/api/check", {
+      // ✅ Send username + platform to backend API with CSRF token
+      const headers = await getHeadersWithCsrf();
+      const res = await fetch("/api/check", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: headers,
         body: JSON.stringify({ username, platform }),
       });
 

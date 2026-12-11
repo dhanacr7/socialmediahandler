@@ -8,7 +8,9 @@ export default function HistoryList() {
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/history");
+        const res = await fetch("/api/history", {
+          credentials: 'include'  // Include credentials (cookies) with the request
+        });
         if (!res.ok) throw new Error("Failed to fetch history");
         const data = await res.json();
         setHistory(data);
